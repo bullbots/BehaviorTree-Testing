@@ -73,6 +73,9 @@ dependencies {
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    implementation 'org.behaviortree:behaviortree-core:26.2.1'
+    implementation 'org.behaviortree:behaviortree-wpilib:2026.2.1'
 }
 
 test {
@@ -104,4 +107,9 @@ wpi.java.configureTestTasks(test)
 // Configure string concat to always inline compile
 tasks.withType(JavaCompile) {
     options.compilerArgs.add '-XDstringConcat=inline'
+}
+
+tasks.named('jar') {
+    dependsOn gradle.includedBuild('java').task(':behaviortree-core:jar')
+    dependsOn gradle.includedBuild('java').task(':behaviortree-wpilib:jar')
 }
